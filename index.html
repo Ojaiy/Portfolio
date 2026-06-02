@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Amedu Dan Ojimaojo — Backend Developer specializing in Node.js, Express.js, MongoDB, and REST APIs. Building reliable backend systems and full-stack web applications." />
+  <meta name="keywords" content="backend developer, Node.js developer, Express.js, MongoDB, REST API, full-stack developer, software engineer" />
+  <meta name="author" content="Amedu Dan Ojimaojo" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Amedu Dan — Backend Developer Portfolio" />
+  <meta property="og:description" content="Backend Developer specializing in Node.js, Express.js, MongoDB, and REST APIs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="http://static.photos/technology/1200x630/42" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Amedu Dan Ojimaojo — Backend Developer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-sans antialiased transition-colors duration-300 bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+
+  <!-- ========== LOADER ========== -->
+  <div id="loader" class="fixed inset-0 z-[9999] flex items-center justify-center bg-white dark:bg-gray-950 transition-opacity duration-500">
+    <div class="flex flex-col items-center gap-4">
+      <div class="loader-spinner"></div>
+      <p class="text-sm font-mono text-gray-500 dark:text-gray-400 tracking-widest uppercase">Loading Portfolio...</p>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-18">
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-2 group">
+          <div class="w-9 h-9 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold text-sm group-hover:scale-110 transition-transform">&lt;/&gt;</div>
+          <span class="font-semibold text-lg tracking-tight hidden sm:inline">Amedu<span class="text-brand-500">.dev</span></span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#github" class="nav-link">GitHub</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Theme Toggle -->
+          <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark mode">
+            <i data-lucide="sun" class="w-5 h-5 sun-icon"></i>
+            <i data-lucide="moon" class="w-5 h-5 moon-icon"></i>
+          </button>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition" aria-label="Menu">
+            <i data-lucide="menu" class="w-5 h-5" id="menuIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden">
+      <div class="px-4 pb-4 pt-2 space-y-1 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border-t border-gray-100 dark:border-gray-800">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#github" class="mobile-nav-link">GitHub</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <!-- Background Grid -->
+    <div class="absolute inset-0 hero-grid opacity-40 dark:opacity-20"></div>
+    <!-- Gradient Orbs -->
+    <div class="absolute top-1/4 -left-32 w-96 h-96 bg-brand-400/20 dark:bg-brand-500/10 rounded-full blur-3xl hero-orb"></div>
+    <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-emerald-400/20 dark:bg-emerald-500/10 rounded-full blur-3xl hero-orb"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <!-- Status Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 dark:bg-brand-500/10 border border-brand-200 dark:border-brand-500/20 text-brand-700 dark:text-brand-400 text-sm font-medium mb-8 animate-fade-in-up">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-500"></span>
+        </span>
+        Available for opportunities
+      </div>
+
+      <!-- Name -->
+      <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-4 animate-fade-in-up animation-delay-200">
+        <span class="block text-gray-900 dark:text-white">AMEDU DAN</span>
+        <span class="block text-brand-500">OJIMAOJO</span>
+      </h1>
+
+      <!-- Terminal-style Title -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-900 dark:bg-gray-800 text-green-400 font-mono text-sm md:text-base mb-6 animate-fade-in-up animation-delay-300">
+        <span class="text-gray-500">$</span>
+        <span id="typewriter" class="text-brand-400"></span>
+        <span class="animate-blink">|</span>
+      </div>
+
+      <!-- Intro -->
+      <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up animation-delay-400">
+        I build reliable backend systems, REST APIs, and full-stack web applications using <span class="text-brand-600 dark:text-brand-400 font-semibold">Node.js</span>, <span class="text-brand-600 dark:text-brand-400 font-semibold">Express</span>, and <span class="text-brand-600 dark:text-brand-400 font-semibold">MongoDB</span>.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up animation-delay-500">
+        <a href="#projects" class="btn-primary">
+          <i data-lucide="folder-open" class="w-5 h-5"></i>
+          View Projects
+        </a>
+        <a href="#contact" class="btn-secondary">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+          Contact Me
+        </a>
+        <a href="#" id="resumeBtn" class="btn-outline">
+          <i data-lucide="download" class="w-5 h-5"></i>
+          Download Resume
+        </a>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="mt-16 animate-fade-in-up animation-delay-700">
+        <a href="#about" class="inline-flex flex-col items-center gap-2 text-gray-400 dark:text-gray-600 hover:text-brand-500 transition-colors">
+          <span class="text-xs font-medium uppercase tracking-widest">Scroll Down</span>
+          <i data-lucide="chevrons-down" class="w-5 h-5 animate-bounce"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section id="about" class="section-padding bg-gray-50 dark:bg-gray-900/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title">Who I Am</h2>
+        <p class="section-desc">Passionate about building the backbone of web applications</p>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-10 items-center">
+        <!-- Image -->
+        <div class="md:col-span-2 flex justify-center">
+          <div class="relative group">
+            <div class="absolute -inset-4 bg-gradient-to-r from-brand-400 to-emerald-500 rounded-2xl opacity-20 dark:opacity-10 blur-xl group-hover:opacity-30 transition-opacity"></div>
+            <div class="relative w-64 h-64 md:w-72 md:h-72 rounded-2xl overflow-hidden border-2 border-brand-200 dark:border-brand-500/30 shadow-2xl">
+              <img src="http://static.photos/people/640x360/77" alt="Amedu Dan - Backend Developer" class="w-full h-full object-cover" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-900/30 to-transparent"></div>
+            </div>
+            <!-- Floating Code Badge -->
+            <div class="absolute -bottom-3 -right-3 px-3 py-2 bg-gray-900 dark:bg-gray-800 text-brand-400 rounded-lg font-mono text-xs shadow-lg border border-gray-700">
+              &lt;backend_dev /&gt;
+            </div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="md:col-span-3">
+          <h3 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
+            Backend Developer & API Builder
+          </h3>
+          <div class="space-y-4 text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p>
+              I'm a <span class="font-semibold text-gray-900 dark:text-white">backend-focused developer</span> with hands-on experience building and troubleshooting web applications. My passion lies in crafting the logic, architecture, and data flow that power modern software.
+            </p>
+            <p>
+              From designing <span class="font-semibold text-gray-900 dark:text-white">RESTful APIs</span> and integrating <span class="font-semibold text-gray-900 dark:text-white">MongoDB databases</span> to managing deployments on platforms like Render and Vercel — I bring full-stack projects to life by connecting every piece of the puzzle.
+            </p>
+            <p>
+              I thrive on solving complex backend challenges, debugging production issues, and continuously learning new technologies to build better, more reliable systems.
+            </p>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="flex flex-wrap gap-4 mt-8">
+            <div class="stat-card">
+              <span class="stat-number">3+</span>
+              <span class="stat-label">Projects Built</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">5+</span>
+              <span class="stat-label">Technologies</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Passion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS SECTION ========== -->
+  <section id="skills" class="section-padding">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="section-tag">Technical Skills</span>
+        <h2 class="section-title">My Tech Stack</h2>
+        <p class="section-desc">Technologies I use to build robust backend systems</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Backend -->
+        <div class="skill-card group">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="skill-icon bg-brand-500/10 dark:bg-brand-500/20">
+              <i data-lucide="server" class="w-6 h-6 text-brand-500"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white">Backend</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge">Node.js</span>
+            <span class="skill-badge">Express.js</span>
+            <span class="skill-badge">REST APIs</span>
+            <span class="skill-badge">Authentication</span>
+            <span class="skill-badge">CRUD Operations</span>
+          </div>
+        </div>
+
+        <!-- Database -->
+        <div class="skill-card group">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="skill-icon bg-emerald-500/10 dark:bg-emerald-500/20">
+              <i data-lucide="database" class="w-6 h-6 text-emerald-500"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white">Database</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge">MongoDB Atlas</span>
+            <span class="skill-badge">Mongoose</span>
+          </div>
+        </div>
+
+        <!-- Frontend -->
+        <div class="skill-card group">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="skill-icon bg-blue-500/10 dark:bg-blue-500/20">
+              <i data-lucide="layout" class="w-6 h-6 text-blue-500"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white">Frontend</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge">HTML</span>
+            <span class="skill-badge">CSS</span>
+            <span class="skill-badge">JavaScript</span>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="skill-card group">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="skill-icon bg-purple-500/10 dark:bg-purple-500/20">
+              <i data-lucide="wrench" class="w-6 h-6 text-purple-500"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white">Tools</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge">Git</span>
+            <span class="skill-badge">GitHub</span>
+            <span class="skill-badge">Postman</span>
+            <span class="skill-badge">VS Code</span>
+          </div>
+        </div>
+
+        <!-- Deployment -->
+        <div class="skill-card group">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="skill-icon bg-orange-500/10 dark:bg-orange-500/20">
+              <i data-lucide="cloud" class="w-6 h-6 text-orange-500"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white">Deployment</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge">Render</span>
+            <span class="skill-badge">Vercel</span>
+          </div>
+        </div>
+
+        <!-- Learning -->
+        <div class="skill-card group border-2 border-dashed border-brand-300 dark:border-brand-500/30 bg-brand-50/50 dark:bg-brand-500/5">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="skill-icon bg-yellow-500/10 dark:bg-yellow-500/20">
+              <i data-lucide="trending-up" class="w-6 h-6 text-yellow-500"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white">Currently Learning</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge bg-yellow-50 dark:bg-yellow-500/10 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-500/20">TypeScript</span>
+            <span class="skill-badge bg-yellow-50 dark:bg-yellow-500/10 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-500/20">Docker</span>
+            <span class="skill-badge bg-yellow-50 dark:bg-yellow-500/10 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-500/20">PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS SECTION ========== -->
+  <section id="projects" class="section-padding bg-gray-50 dark:bg-gray-900/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="section-tag">Portfolio</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-desc">Real-world applications I've built and deployed</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Project 1 -->
+        <div class="project-card group">
+          <div class="relative overflow-hidden rounded-xl mb-5">
+            <img src="http://static.photos/technology/640x360/10" alt="EasyShip Logistics Platform" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute top-3 right-3 px-2 py-1 bg-brand-500 text-white text-xs font-medium rounded-md">Featured</div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors">
+            EasyShip Logistics Platform
+          </h3>
+          <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 leading-relaxed">
+            A logistics and shipment management application with backend services, database integration, and deployment configuration.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Express.js</span>
+            <span class="tech-tag">MongoDB</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="https://easyship-brown.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-primary">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              Live Demo
+            </a>
+            <a href="https://github.com/Ojaiy" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-secondary">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card group">
+          <div class="relative overflow-hidden rounded-xl mb-5">
+            <img src="http://static.photos/abstract/640x360/22" alt="Authentication System" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors">
+            Authentication System
+          </h3>
+          <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 leading-relaxed">
+            Secure user registration and login system with JWT authentication, protected routes, and session management.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Express.js</span>
+            <span class="tech-tag">MongoDB</span>
+            <span class="tech-tag">JWT</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="#" class="project-btn project-btn-primary opacity-60 cursor-not-allowed" title="Demo coming soon">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              Demo Soon
+            </a>
+            <a href="https://github.com/Ojaiy" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-secondary">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card group">
+          <div class="relative overflow-hidden rounded-xl mb-5">
+            <img src="http://static.photos/minimal/640x360/55" alt="REST API Project" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors">
+            REST API Project
+          </h3>
+          <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 leading-relaxed">
+            Backend API supporting full CRUD operations, input validation, error handling, and database interactions with clean architecture.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Express.js</span>
+            <span class="tech-tag">MongoDB</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="#" class="project-btn project-btn-primary opacity-60 cursor-not-allowed" title="Demo coming soon">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              Demo Soon
+            </a>
+            <a href="https://github.com/Ojaiy" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-secondary">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXPERIENCE SECTION ========== -->
+  <section id="experience" class="section-padding">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="section-tag">Experience</span>
+        <h2 class="section-title">What I've Done</h2>
+        <p class="section-desc">Key accomplishments and hands-on experience</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        <div class="relative">
+          <!-- Timeline Line -->
+          <div class="absolute left-6 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-brand-500 via-brand-300 to-transparent"></div>
+
+          <!-- Item 1 -->
+          <div class="timeline-item group">
+            <div class="timeline-dot bg-brand-500">
+              <i data-lucide="server" class="w-4 h-4 text-white"></i>
+            </div>
+            <div class="timeline-content">
+              <h3 class="font-bold text-gray-900 dark:text-white mb-1">Backend Service Development</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Built robust backend services and RESTful APIs using <span class="font-semibold text-brand-600 dark:text-brand-400">Node.js</span> and <span class="font-semibold text-brand-600 dark:text-brand-400">Express.js</span> to support full-stack applications.</p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="timeline-item group">
+            <div class="timeline-dot bg-emerald-500">
+              <i data-lucide="database" class="w-4 h-4 text-white"></i>
+            </div>
+            <div class="timeline-content">
+              <h3 class="font-bold text-gray-900 dark:text-white mb-1">Database Integration</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Integrated <span class="font-semibold text-emerald-600 dark:text-emerald-400">MongoDB Atlas</span> databases into web applications using Mongoose ODM for efficient data modeling and queries.</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="timeline-item group">
+            <div class="timeline-dot bg-blue-500">
+              <i data-lucide="cloud" class="w-4 h-4 text-white"></i>
+            </div>
+            <div class="timeline-content">
+              <h3 class="font-bold text-gray-900 dark:text-white mb-1">Deployment & CI/CD</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Managed deployment workflows using <span class="font-semibold text-blue-600 dark:text-blue-400">GitHub</span>, <span class="font-semibold text-blue-600 dark:text-blue-400">Render</span>, and <span class="font-semibold text-blue-600 dark:text-blue-400">Vercel</span> to ship applications to production reliably.</p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="timeline-item group">
+            <div class="timeline-dot bg-amber-500">
+              <i data-lucide="bug" class="w-4 h-4 text-white"></i>
+            </div>
+            <div class="timeline-content">
+              <h3 class="font-bold text-gray-900 dark:text-white mb-1">Debugging & Troubleshooting</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Tackled and resolved database connectivity issues, application configuration errors, and production deployment challenges across multiple projects.</p>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="timeline-item group">
+            <div class="timeline-dot bg-purple-500">
+              <i data-lucide="code-2" class="w-4 h-4 text-white"></i>
+            </div>
+            <div class="timeline-content">
+              <h3 class="font-bold text-gray-900 dark:text-white mb-1">API Development & Testing</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Developed and thoroughly tested RESTful APIs with proper error handling, data validation, and clean endpoint design using <span class="font-semibold text-purple-600 dark:text-purple-400">Postman</span>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GITHUB SECTION ========== -->
+  <section id="github" class="section-padding bg-gray-50 dark:bg-gray-900/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="section-tag">Open Source</span>
+        <h2 class="section-title">GitHub Activity</h2>
+        <p class="section-desc">Check out my repositories and contributions</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto">
+        <!-- GitHub Profile Card -->
+        <div class="github-card">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-brand-400 to-emerald-500 flex items-center justify-center text-white text-3xl font-bold shadow-lg flex-shrink-0">
+              AO
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+              <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">Ojaiy</h3>
+              <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Backend Developer · Node.js · Express.js · MongoDB</p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-4 text-sm mb-6">
+                <div class="flex items-center gap-1.5 text-gray-600 dark:text-gray-400">
+                  <i data-lucide="git-branch" class="w-4 h-4 text-brand-500"></i>
+                  <span id="repoCount">3+</span> Repositories
+                </div>
+                <div class="flex items-center gap-1.5 text-gray-600 dark:text-gray-400">
+                  <i data-lucide="star" class="w-4 h-4 text-yellow-500"></i>
+                  Growing Contributions
+                </div>
+                <div class="flex items-center gap-1.5 text-gray-600 dark:text-gray-400">
+                  <i data-lucide="calendar" class="w-4 h-4 text-blue-500"></i>
+                  Active Developer
+                </div>
+              </div>
+              <a href="https://github.com/Ojaiy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors text-sm shadow-md">
+                <i data-lucide="github" class="w-5 h-5"></i>
+                View GitHub Profile
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Repo Quick Links -->
+        <div class="grid sm:grid-cols-3 gap-4 mt-6" id="githubRepos">
+          <a href="https://github.com/Ojaiy" target="_blank" rel="noopener noreferrer" class="github-repo-card group">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="book-open" class="w-4 h-4 text-brand-500"></i>
+              <span class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-brand-500 transition-colors">EasyShip</span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Logistics & shipment management platform</p>
+            <div class="flex items-center gap-2 mt-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>
+              <span class="text-xs text-gray-500">Node.js</span>
+            </div>
+          </a>
+          <a href="https://github.com/Ojaiy" target="_blank" rel="noopener noreferrer" class="github-repo-card group">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="book-open" class="w-4 h-4 text-brand-500"></i>
+              <span class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-brand-500 transition-colors">Auth System</span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Secure authentication with JWT</p>
+            <div class="flex items-center gap-2 mt-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span class="text-xs text-gray-500">Express.js</span>
+            </div>
+          </a>
+          <a href="https://github.com/Ojaiy" target="_blank" rel="noopener noreferrer" class="github-repo-card group">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="book-open" class="w-4 h-4 text-brand-500"></i>
+              <span class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-brand-500 transition-colors">REST API</span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Full CRUD API with validation</p>
+            <div class="flex items-center gap-2 mt-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+              <span class="text-xs text-gray-500">MongoDB</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section id="contact" class="section-padding">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Contact Me</h2>
+        <p class="section-desc">Have a project or opportunity? Let's connect!</p>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-10 max-w-5xl mx-auto">
+        <!-- Contact Info -->
+        <div class="md:col-span-2 space-y-6">
+          <!-- Email -->
+          <a href="mailto:Danojaiy@gmail.com" class="contact-info-card group">
+            <div class="contact-info-icon bg-brand-500/10 dark:bg-brand-500/20">
+              <i data-lucide="mail" class="w-5 h-5 text-brand-500"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Email</h4>
+              <p class="text-gray-500 dark:text-gray-400 text-sm">Danojaiy@gmail.com</p>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400 group-hover:text-brand-500 ml-auto transition-colors"></i>
+          </a>
+
+          <!-- Phone -->
+          <a href="tel:+234819981998" class="contact-info-card group">
+            <div class="contact-info-icon bg-emerald-500/10 dark:bg-emerald-500/20">
+              <i data-lucide="phone" class="w-5 h-5 text-emerald-500"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Phone</h4>
+              <p class="text-gray-500 dark:text-gray-400 text-sm">+234 819 981 998</p>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400 group-hover:text-brand-500 ml-auto transition-colors"></i>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://linkedin.com/in/dan-amedu-1b8a442b6" target="_blank" rel="noopener noreferrer" class="contact-info-card group">
+            <div class="contact-info-icon bg-blue-500/10 dark:bg-blue-500/20">
+              <i data-lucide="linkedin" class="w-5 h-5 text-blue-500"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900 dark:text-white text-sm">LinkedIn</h4>
+              <p class="text-gray-500 dark:text-gray-400 text-sm">dan-amedu</p>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400 group-hover:text-brand-500 ml-auto transition-colors"></i>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/Ojaiy" target="_blank" rel="noopener noreferrer" class="contact-info-card group">
+            <div class="contact-info-icon bg-gray-500/10 dark:bg-gray-500/20">
+              <i data-lucide="github" class="w-5 h-5 text-gray-700 dark:text-gray-300"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900 dark:text-white text-sm">GitHub</h4>
+              <p class="text-gray-500 dark:text-gray-400 text-sm">@Ojaiy</p>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400 group-hover:text-brand-500 ml-auto transition-colors"></i>
+          </a>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="md:col-span-3">
+          <form id="contactForm" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="label">Full Name</label>
+                <input type="text" id="name" name="name" required placeholder="John Doe" class="form-input" />
+              </div>
+              <div>
+                <label for="email" class="label">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com" class="form-input" />
+              </div>
+            </div>
+            <div>
+              <label for="subject" class="label">Subject</label>
+              <input type="text" id="subject" name="subject" required placeholder="Backend Developer Opportunity" class="form-input" />
+            </div>
+            <div>
+              <label for="message" class="label">Message</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project or opportunity..." class="form-input resize-none"></textarea>
+            </div>
+            <button type="submit" id="submitBtn" class="btn-primary w-full justify-center">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              <span id="submitText">Send Message</span>
+            </button>
+            <p id="formStatus" class="text-center text-sm hidden"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-gray-900 dark:bg-gray-950 text-gray-400 border-t border-gray-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Brand -->
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold text-xs">&lt;/&gt;</div>
+          <span class="font-semibold text-white tracking-tight">Amedu<span class="text-brand-400">.dev</span></span>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex items-center gap-3">
+          <a href="https://github.com/Ojaiy" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub">
+            <i data-lucide="github" class="w-5 h-5"></i>
+          </a>
+          <a href="https://linkedin.com/in/dan-amedu-1b8a442b6" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+            <i data-lucide="linkedin" class="w-5 h-5"></i>
+          </a>
+          <a href="mailto:Danojaiy@gmail.com" class="social-icon" aria-label="Email">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+          </a>
+          <a href="tel:+234819981998" class="social-icon" aria-label="Phone">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+          </a>
+        </div>
+
+        <!-- Nav -->
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+          <a href="#about" class="hover:text-brand-400 transition-colors">About</a>
+          <a href="#skills" class="hover:text-brand-400 transition-colors">Skills</a>
+          <a href="#projects" class="hover:text-brand-400 transition-colors">Projects</a>
+          <a href="#contact" class="hover:text-brand-400 transition-colors">Contact</a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-8 border-t border-gray-800 text-center text-sm">
+        <p>&copy; <span id="currentYear"></span> Amedu Dan Ojimaojo. All rights reserved.</p>
+        <p class="mt-1 text-gray-600">Built with ❤️ using HTML, CSS & JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button id="backToTop" class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-brand-500 text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-brand-600 hover:scale-110" aria-label="Back to top">
+    <i data-lucide="chevron-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="script.js"></script>
+</body>
+</html>
