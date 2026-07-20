@@ -238,12 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1500);
   });
 
-  // ─── Resume Download (Placeholder) ───
   const resumeBtn = document.getElementById('resumeBtn');
-  resumeBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    alert('Resume download will be available soon. Please contact me at Danojaiy@gmail.com for my resume.');
-  });
 
   // ─── Set Current Year ───
   document.getElementById('currentYear').textContent = new Date().getFullYear();
